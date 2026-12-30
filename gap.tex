@@ -1,0 +1,370 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1in,headheight=15pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{blue}{HTML}{144D65}
+\usepackage[colorlinks,allcolors=blue,pdfauthor={Draconitic Labs},pdftitle={A divisor gap above and below the top index of a binomial coefficient}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\textcolor{blue}{\textsc{Divisors of binomial coefficients}}}
+\fancyhead[R]{\small\textcolor{blue}{Erd\H{o}s 387}}
+\fancyfoot[C]{\small\thepage}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\e}{\mathrm{e}}
+\newcommand{\inv}[1]{\overline{#1}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\dd}{\mathop{}\!\mathrm{d}}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{2em}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\color{blue}\large\bfseries NUMBER THEORY \hfill RESEARCH NOTE}\par
+\noindent{\color{blue}\rule{\textwidth}{1.1pt}}\par
+\vspace{8pt}
+{\LARGE\bfseries A divisor gap above and below the top index\\[3pt] of a binomial coefficient\par}
+\vspace{8pt}
+\noindent\textsc{Draconitic Labs}\hfill 30 December 2026\par
+\vspace{6pt}
+
+\noindent
+Bui, Naprienko, Pratt and Zaharescu \cite{bnpz} answered a question of Erd\H{o}s and Graham by producing binomial coefficients with no divisor close to the top index from below. We consider a fixed lower index and extend the excluded interval above the top index by a power. On a suitable sifted set we can describe \emph{every} divisor in a two-sided range of powers. The proof uses a restricted covering and a sieve as in \cite{bnpz}. In the analytic part we vary just the largest prime of a divisor. A common dilation of the differencing steps reduces the final complete exponential sum estimate to orthogonality.
+
+\begin{thm}\label{main}
+For every $B>1$ there are an integer $k\ge2$ and a number $\eta>0$ such that, for every sufficiently large $X$, at least $c_B X/(\log X)^k$ integers $n\in[X,2X)$ have
+\[
+  d\mid\binom nk \quad\Longrightarrow\quad
+        d<n/B\ \text{ or }\ d> n^{1+\eta}
+\]
+for positive integers $d$. Here $c_B>0$ is independent of $X$. For $B=2$ we may take $k=15$. There are also arbitrarily large choices of $k$ if the constants can depend on $k$.
+\end{thm}
+
+Here is a more precise description. Use the indices $0\le i<k$. Fix an arithmetic progression $n\equiv b\bmod M$ and positive integers $g_i$ such that throughout the progression, for $n>k$,
+\begin{equation}\label{setup}
+  \prod_i g_i=k!,\qquad m_i=(n-i)/g_i\in\Z,\qquad
+  p\mid\prod_i m_i\ \Longrightarrow\ p>2k.
+\end{equation}
+Throughout, $p$ denotes a prime. We require that every prime divisor of $M$ be at most $2k$. Such data are available for every $k$, for example by taking $g_i=k-i$ and $n\equiv k$ modulo sufficiently high powers of all primes up to $2k$.
+
+\begin{thm}\label{mixed}
+For any fixed data as in \eqref{setup}, with $k\ge2$ and $p\mid M\Rightarrow p\le2k$, there are $u>0$ and $\eta>0$ such that $\gg X/(\log X)^k$ integers $n\in[X,2X)$ in the progression satisfy both of the following properties.
+\begin{enumerate}
+\item $\binom nk=\prod_i m_i$ is squarefree with all prime factors above $X^u$.
+\item Its positive divisors in $[n^{1-\eta},n^{1+\eta}]$ are exactly $m_0,\ldots,m_{k-1}$.
+\end{enumerate}
+\end{thm}
+
+We prove Theorem~\ref{main} by choosing all $g_i>B$ in Theorem~\ref{mixed}. Then $n^{1-\eta}<n/B$ for large $n$. We use $O$ and $\ll$ with constants depending on fixed data. In choosing small exponents we specify which constants are uniform.
+
+\section{A covering with fixed initial primes}
+We give the construction because the freedom to keep $k$ fixed after choosing $B$ simplifies both parts of the argument. No effective dependence on $B$ is sought. We use the prime number theorem in one fixed arithmetic progression and elementary estimates for smooth numbers.
+
+\begin{lem}\label{cover}
+For every integer $b_0\ge2$ there are arbitrarily large $k$ with data \eqref{setup} and every $g_i\ge b_0$.
+\end{lem}
+\begin{proof}
+We index the positions by $j=k-i$, $1\le j\le k$. A prime $p\le k$ may be moved to a residue $a_p$ if
+\[
+          k\bmod p < a_p < p .
+\]
+The move covers every position $j\equiv a_p\bmod p$. Unmoved primes contribute their full powers dividing $j$. All primes moved below will exceed $b_0$.
+
+Fix a prime $\ell>b_0$. Take distinct fixed primes $P_1,\ldots,P_{b_0-1}$, all sufficiently large in terms of $\ell,b_0$, and put $Q=P_1$ and $A=\ell\prod P_i$. Require $k$ to be a multiple of $A$ and move $P_i$ to residue $i$. The positions which the unmoved factors alone might fail to cover to weight $b_0$ have the form
+\[
+             j=t \prod_i P_i^{v_i},\qquad
+             1\le t<b_0,\qquad v_i\in\Z_{\ge0}.
+\]
+Those with all $v_i=0$ are already covered. List the others increasingly as $d_1,d_2,\ldots$. We may arrange $\ell h<d_h$ for every $h$. Indeed the number at most $D$ is bounded by $b_0(1+\log_2 D)^{b_0-1}$, and the first one is at least $\min P_i$.
+
+For $K$ large let $T=(\log K)^{1/3}$ and $Y=\lfloor\exp(T^2)\rfloor$. We choose $K\le k\le2K$ divisible by $A$ with the following properties.
+\begin{enumerate}
+\item[(a)] At least $cY/\log K$ primes $p\equiv1\bmod Q$ lie in $(k-Y,k]$, for a fixed $c>0$.
+\item[(b)] For each $d_h\le Y$, the number $k-\ell h$ has a prime divisor $q_h>Y$.
+\item[(c)] No $t\prod P_i^{v_i}$ with $1\le t<b_0$ lies in $[k-Y,k]$.
+\end{enumerate}
+For (a), each prime in $[1.1K,1.9K]$ in the indicated progression contributes to at least $Y/(2A)$ eligible multiples. By the prime number theorem for fixed modulus the total is $\gg KY/\log K$. Since a given $k$ contributes at most $Y$, at least $\gg K/\log K$ choices satisfy (a) with a sufficiently small $c$. Condition (c) excludes $O(Y(1+\log K)^{b_0})$ choices. For (b), set $\sigma=1-1/\log Y$. Rankin's bound gives
+\[
+ \#\{m\le 2K:\ p\mid m\Rightarrow p\le Y\}
+ \le (2K)^\sigma\prod_{p\le Y}(1-p^{-\sigma})^{-1}
+ \ll K \exp(-T) (\log Y)^{O(1)}.
+\]
+Here $p^{-\sigma}\le \e/p$ and $\sum_{p\le Y}1/p=O(\log\log Y)$. Only $(1+\log Y)^{O_{b_0}(1)}$ shifts are needed. The two exceptional counts together are $o(K/\log K)$.
+
+Move $q_h$ to $d_h$ for each $d_h\le Y$. This is allowed since $k\bmod q_h=\ell h<d_h$. These primes are distinct, as their nonzero shift differences are smaller than $Y$. Every still deficient position must now have the form
+\[
+                 j=t\prod_i P_i^{v_i}\prod_h q_h^{w_h},\qquad 1\le t<b_0.
+\]
+It satisfies $j>Y$. Also $j<k-Y$. Indeed, if $j$ were in $[k-Y,k]$, (c) would force some $q_h\mid j$. As $q_h>Y$ this forces $j=k-\ell h$, divisible by the unmoved prime $\ell$, a contradiction.
+
+The number of these positions is $\exp(O_{b_0}(T\log T))$. To see this, there are polynomially many initial products in $T$, polynomially many choices of $q_h$, and at most $\log(2K)/\log Y=O(T)$ factors $q_h$ counted with multiplicity. Assign a distinct unused prime from (a) to each deficient position $j$ and move it to $j$. Indeed $k\bmod p=k-p<Y<j<p$. The only position that can lose a factor in this last operation is $p$ itself, since $p>k/2$. It remains covered by $P_1$ since $p\equiv1\bmod Q$.
+
+Finally translate the moves into a progression, following \cite[\S 5]{bnpz}. For every prime $p\le2k$ take the least $E$ with $p^E>k$. For unmoved primes impose $n-k\equiv0\bmod p^E$. For moved primes impose $n-k\equiv p-a_p\bmod p^E$. For $1\le u\le E$ the positions divisible after a move, meaning $p^u\mid n-k+j$, have residue $p^u-p+a_p$ modulo $p^u$. This exceeds $k\bmod p^u$ by the last base-$p$ digit condition. Thus exactly $\lfloor k/p^u\rfloor$ positions contribute, including zero positions for $u=E$. Unmoved primes give the same counts. The Chinese remainder theorem supplies $b,M$. Taking $g_{k-j}$ to be the part of $n-k+j$ supported on primes $\le2k$ gives constants throughout the progression, of product $k!$ by Legendre's formula. All are at least $b_0$ by construction.
+\end{proof}
+
+\section{The largest prime as a free variable}
+Write $\e_m(x)=\exp(2\pi\mathrm{i}x/m)$, and use a bar for inversion modulo the modulus in the subscript. A reciprocal phase is defined to be zero at nonunits. The following short sum estimate is a version of the modulus differencing method used in \cite[\S 10]{bnpz}. The common dilation in its proof allows an elementary mean square estimate at the last prime.
+
+\begin{lem}\label{vd}
+Fix $0<\rho<1/4$ and an integer $J\ge0$. Let $I$ be an interval of $P$ consecutive integers with $P\ge X^\rho$. Let $r$ be prime and
+\[
+    X^\rho\le r\le P X^{-\rho}.
+\]
+Suppose $s_1,\ldots,s_j$ are coprime to $r$, each at most $P X^{-\rho}$, and $0\le j\le J$. Let $f_i$ have period $s_i$ and modulus at most one. For $r\nmid a$, uniformly in these choices,
+\[
+ \left|\frac1P\sum_{t\in I}\e_r(a\inv t)\prod_{i=1}^j f_i(t)\right|
+       \ll X^{-\gamma}
+\]
+for some $\gamma=\gamma(\rho,J)>0$.
+\end{lem}
+
+\begin{proof}
+Take $H=\lfloor X^{\rho/4}\rfloor$ and fix $1\le c\le H$. To remove a factor $f$ of period $s$ from a normalized average $A=\mathbb E_{t\in I} f(t)G(t)$ with $|G|\le1$, translate by $csh$ and average over $1\le h\le H$. Each change of endpoints costs at most $2H^2s/P\le 2X^{-\rho/2}$. Cauchy--Schwarz in $t$, followed by expansion of the square, gives
+\[
+  |A|^2\le \frac1H+O(X^{-\rho/2})
+       +\mathbb E_{h,h'}\left|\mathbb E_{t\in I}
+               G(t+csh)\overline{G(t+csh')}\right| .
+\]
+In this inequality the diagonal has harmlessly been allowed twice. All factors still to be removed retain their respective periods after translation and multiplication by conjugates. Iteration and Jensen's inequality therefore give, with $S$ the average in the lemma,
+\begin{equation}\label{van}
+  |S|^{2^j}\ll_J H^{-1}+
+         \mathbb E_{\boldsymbol h}
+             \left|\mathbb E_{t\in I} U_{c,\boldsymbol h}(t)\right|.
+\end{equation}
+Here $\boldsymbol h$ consists of independent pairs $(h_i^0,h_i^1)$ in $[1,H]^2$. For $\epsilon\in\{0,1\}^j$ put $u_\epsilon=\sum_i s_i h_i^{\epsilon_i}$. The product $U$ vanishes at a pole and elsewhere equals
+\[
+       \e_r\left(a\sum_\epsilon
+            \frac{(-1)^{|\epsilon|}}{t+c u_\epsilon}\right).
+\]
+The fractions are in $\mathbb F_r$. Since $U$ is $r$-periodic, replacing $I$ by a whole period in its normalized average costs $O(r/P)$. For all but $O_J(1/H)$ of the tuples, the $u_\epsilon$ are distinct modulo $r$. For each putative collision, fix all but a variable occurring in just one of the two sums. Its coefficient is a unit and $H<r$.
+
+Now average \eqref{van} over $c$, the same dilation at all steps. For a tuple without collisions substitute $t=cw$ in the complete average. It becomes
+\[
+    F(a/c),\qquad
+    F(v)=\frac1r\sum_{w\text{ off the poles}}\e_r(vR(w)),\qquad
+    R(w)=\sum_\epsilon\frac{(-1)^{|\epsilon|}}{w+u_\epsilon}.
+\]
+Each fiber of $R$ has at most $2^j$ points. Clearing the denominators in $R(w)=b$ gives a polynomial of degree at most $2^j$, nonzero by evaluation at any pole. Orthogonality now gives
+\[
+ \sum_{v\in\mathbb F_r}|F(v)|^2
+ =\frac1r \#\{w,w'\text{ off the poles}: R(w)=R(w')\}
+ \le 2^j .
+\]
+The $a/c$ are distinct. Cauchy--Schwarz bounds the average of $|F(a/c)|$ by $(2^j/H)^{1/2}$. This also treats $j=0$ with the single empty sum $u_\epsilon=0$. The lemma follows, for instance with $\gamma=\rho/(8\cdot2^J)$.
+\end{proof}
+
+\section{A uniform counting estimate}
+All constants below may depend on $k$. We use the fundamental lemma of the combinatorial sieve \cite[Chapter 6]{fi} in the following coarse form. Suppose a finite weighted set with nonnegative weights has one excluded event per prime $\ell$ in $2k<\ell\le z$. For squarefree $d$ made from these primes, including $d=1$, suppose the weight of the intersection is
+\[
+                    W g(d)+R_d
+\]
+with $g$ multiplicative, $0\le g(\ell)<1$, and $g(\ell)=\kappa/\ell+O_k(\ell^{-2})$, for either $\kappa=k$ or $\kappa=k+1$. For the two fixed functions used below there is a constant $s=s(k)>1$ such that the surviving weight lies between
+\begin{equation}\label{sieve}
+   \tfrac12 W V(z)-\sum_{d\le z^s}|R_d|,
+   \qquad
+   2 W V(z)+\sum_{d\le z^s}|R_d|,
+    \qquad V(z)=\prod_{2k<\ell\le z}(1-g(\ell)).
+\end{equation}
+The remainders are summed only over the specified squarefree $d$. Indeed Mertens' product theorem gives the sieve dimension bound on every subinterval, and $V(z)\asymp_k(\log z)^{-\kappa}$.
+For completeness, here is the block truncation proof of the form needed. Split the primes into the finitely many nonempty blocks
+$z^{2^{-j-1}}<\ell\le z^{2^{-j}}$, $j\ge0$, retaining only $\ell>2k$.
+In each block $\sum g(\ell)\le C_k$ and $V_j=\prod(1-g(\ell))\ge c_k>0$ by Mertens' estimates. At a sample point with $t$ excluded events in this block, let $U_j$ be inclusion--exclusion through order $2(A+j)$ and $L_j$ through order $2(A+j)+1$. They bound the indicator of $t=0$ from above and below by the alternating binomial identity. Thus the full indicator lies between
+\[
+ \prod_j U_j-\sum_j (U_j-L_j)\prod_{i\ne j} U_i
+       \quad\text{and}\quad \prod_j U_j .
+\]
+This follows by telescoping and using nonnegativity of $U_i$ and of the indicators. Each intersection occurs at most once in either expanded bound, with coefficient of absolute value one. Its modulus is at most $z^s$ with $s=\sum_{j\ge0}(2(A+j)+1)2^{-j}$. For the main terms we can evaluate the same expressions under independent events with probabilities $g(\ell)$. In that model
+\[
+  0\le \mathbb E U_j-V_j\le \mathbb E(U_j-L_j)
+       \le C_k^{2(A+j)+1}/(2(A+j)+1)! .
+\]
+Choosing $A$ so that the sum of these last bounds divided by $c_k$ is below $1/4$ places the upper expectation below $\exp(1/4)V(z)$ and the lower one above $3V(z)/4$. This proves \eqref{sieve}.
+
+Hereafter take $0<u<1/10$ fixed and $0<\delta<u/10$ fixed. In the next result $p$ will be the largest prime of a mixed divisor. Write the other primes as $Q_0 Q$, with the primes in $Q_0$ coming from the same position as $p$.
+
+\begin{prop}\label{box}
+There is $\theta_0=\theta_0(k,u,\delta)>0$ with the following property. Suppose $Q_0 Q$ is squarefree, $Q>1$, all its prime factors are greater than $X^u$ and at most $2P X^{-\delta}$, $P$ is a power of two in $[X^u/2,2X]$, and
+\[
+            X^{1-\theta_0}\le P Q_0 Q\le X^{1+\theta_0}.
+\]
+Fix $0\le i<k$ and a unit $b\bmod Q$. The number of pairs $(p,n)$ with $p\in[P,2P)$ prime and $X\le n<2X$ satisfying
+\begin{align*}
+ n&\equiv i\pmod {pQ_0},\qquad n\equiv i+Q_0 b\pmod Q,\\
+ \ell&\nmid\prod_{0\le j<k}(n-j)\quad
+                      \text{for all primes } 2k<\ell\le X^u
+\end{align*}
+is
+\[
+                \ll_{k,u,\delta}\frac{X}{Q_0 Q(\log X)^{k+1}} .
+\]
+\end{prop}
+
+\begin{proof}
+We allow an integer $t$ in place of $p$. Write $n=i+Q_0tm$. Take
+\[
+    L=\lceil 4X/(P Q_0)\rceil,\qquad
+    w(m)=\max(0,1-|m|/L).
+\]
+Our basic set consists of $P\le t<2P$ coprime to $Q$, $m\in\Z$ with $tm\equiv b\bmod Q$, weighted by $w(m)$. Every desired pair has weight at least $1/2$. The weight has total mass $L$ as a function of $m$ alone. At each prime $2k<\ell\le X^\lambda$ we exclude the disjoint alternatives
+\[
+        \ell\mid t,\qquad
+        \ell\nmid t\ \text{ and }\ i+Q_0tm\equiv j\bmod\ell
+                            \quad (0\le j<k).
+\]
+We will choose $\lambda<u$ small. Desired pairs survive. The local density is
+\[
+        g(\ell)=\frac1\ell+\left(1-\frac1\ell\right)\frac{k}{\ell},
+        \qquad 1-g(\ell)=(1-1/\ell)(1-k/\ell).
+\]
+
+For a squarefree product $d$ of the sieving primes, fix one alternative at each prime. Let $e$ be the product for the first alternative and $f=d/e$. The congruences become
+\[
+      e\mid t,\quad (t,Q f)=1,\quad m\equiv A\inv t\bmod Q f ,
+\]
+where $A$ is a unit modulo $Q$ and need not be a unit modulo $f$. We prove that this intersection has weight
+\begin{equation}\label{boxerror}
+   \frac{PL}{Q}\left(\frac1e\frac{\varphi(f)}{f^2}
+                              +O(X^{-\tau})\right)
+\end{equation}
+for some fixed $\tau>0$, uniformly for $d\le X^\tau$. All exponents chosen here may depend on $u,\delta,k$.
+
+Put $D=Q f$. Finite Fourier inversion in the residue of $m$ gives a sum over $-D/2<h\le D/2$ of
+\[
+  \frac{\widehat w(h)}{D}
+    \sum_{\substack{P\le t<2P\\ e\mid t,\ (t,D)=1}}
+         \e_D(hA\inv t),\qquad
+  \widehat w(h)=\frac1L\left|\sum_{a=1}^L\e_D(ha)\right|^2
+                 \le \min\left(L,\frac{D^2}{Lh^2}\right)
+\]
+with the first bound at zero. At $h=0$ the inner count is
+\[
+       \frac{P}{e}\frac{\varphi(f)}{f}
+          + O\left(2^{\omega(f)} + P X^{-u} + 1\right).
+\]
+Indeed there are at most $2/u$ primes in $Q$, and excluding each costs at most $P/X^u+1$. Here $\omega(f)$ counts its distinct prime factors.
+
+Take $\rho=\delta/3$ and $J=\lceil2/u\rceil+1$ in Lemma~\ref{vd}, and let $\gamma$ be its exponent. Put $\beta=\min(\gamma,u)/4$ and choose $\theta_0=\tau=\beta/20$. For $0<|h|\le X^\beta$ choose any prime $r\mid Q$. By the Chinese remainder theorem the inner sum factors at the level of its summand into a reciprocal phase at $r$, such phases at the other primes of $Q$, and a bounded function of period $ef$. In particular the coefficient at $r$ is nonzero, as $r>X^u$ and $A$ is a unit there. The last function includes the restriction $e\mid t$ and the part of the phase and unit condition at $f$. All periods meet the bounds of Lemma~\ref{vd} for large $X$. The sum is $O(PX^{-\gamma})$. Summing these terms and using $\widehat w(h)\le L$ costs $O(X^{\beta-\gamma})$ relative to $PL/Q$.
+
+For the remaining frequencies use the trivial bound $P$ and sum $h^{-2}$. Relative to $PL/Q$ this costs
+\[
+      O\left(\frac{DQ}{L^2 X^\beta}\right)
+           \ll X^{\tau+2\theta_0-\beta},
+\]
+since $Q/L\le X^{\theta_0}$. These estimates establish \eqref{boxerror}.
+
+Summing the local alternatives gives $g(d)$ by multiplication. The accumulated errors through level $X^{\lambda s}$ are bounded, relative to $PL/Q$, by
+\[
+       O\left(X^{-\tau}\sum_{d\le X^{\lambda s}}(k+1)^{\omega(d)}\right)
+           \ll X^{-\tau+2\lambda s}.
+\]
+Here every prime in $d$ is bigger than $2k$, so $(k+1)^{\omega(d)}\le d$. Choose $0<\lambda<\min(u,\tau/(4s))$ and apply \eqref{sieve}. Finally $X/(P Q_0)\ge Q X^{-\theta_0}\ge X^{u-\theta_0}$, so $PL/Q\asymp X/(Q_0 Q)$. This proves the estimate.
+\end{proof}
+
+\section{Removing exceptional divisors}
+\begin{proof}[Proof of Theorem~\ref{mixed}]
+Fix the data and $s$ from \eqref{sieve}. Choose $u<\min(1/10,1/(8s))$. Count $n\in[X,2X)$ in the progression having no prime $\ell\in(2k,X^u]$ dividing $\prod_i(n-i)$. For a squarefree product $d$ of these primes, there are $k^{\omega(d)}$ choices of forbidden residues. The Chinese remainder theorem gives
+\[
+       \frac{X}{M}\frac{k^{\omega(d)}}{d}+O(k^{\omega(d)})
+\]
+for the intersection. The sum of the errors through level $X^{us}$ is $O(X^{2us})$. By \eqref{sieve} there are at least $cX/(\log X)^k$ survivors for some fixed $c>0$ and all large $X$. On this sample all primes of $\binom nk$ exceed $X^u$. Repeated factors arise only if $p^2\mid n-i$ for some $i$, as a prime $>2k$ cannot divide two different positions. The total number of such $n$ is
+\[
+        O_k\left(\sum_{X^u<p\le \sqrt{2X}}(X/p^2+1)\right)
+         =O_k(X^{1-u}+\sqrt X).
+\]
+Discard these too.
+
+Call a divisor mixed if its primes come from at least two positions. We will exclude mixed divisors in the slightly larger interval
+\[
+             X^{1-\alpha}\le d\le X^{1+\alpha},
+\]
+choosing first a small $\delta>0$ and then a much smaller $\alpha>0$. All prime factors have unique positions and there are at most $J_0=\lceil 2/u\rceil$ factors in any such $d$ when $\alpha<1$. Let $p>q$ be its two largest primes.
+
+\medskip
+\noindent\textbf{Comparable primes.}
+Suppose $p\le q X^\delta$, with $0<\alpha\le\delta<u/10$. We need two elementary estimates. For one or two specified primes $>X^u$ at specified positions, with product $D\le X^{1-u/2}$, the number of survivors is
+\begin{equation}\label{single}
+          \ll_{k,u} \frac{X}{D(\log X)^k}.
+\end{equation}
+Indeed, drop the original progression, fix the single class modulo $D$ and sieve up to $X^{u/(8s)}$ in this class. The same residue count gives main weight $X/D$, local density $k/\ell$, and total error $O(X^{u/4})$, proving \eqref{single}. Also, for $u\le a\le b\le2$, Mertens' estimate gives
+\begin{equation}\label{reciprocal}
+        \sum_{X^a\le p\le X^b}1/p\ll_u b-a+1/\log X .
+\end{equation}
+
+If $d=pq$, then $X^{1/2-\delta}\le p\le X^{1/2+\delta}$. Apply \eqref{single} to just $p$ and then \eqref{reciprocal}. If $d$ has at least three factors, then $pq\le X^{1+\alpha-u}\le X^{1-u/2}$. Use \eqref{single} for both $p,q$. For each $p$, the reciprocal sum for $q\in[\max(X^u,pX^{-\delta}),p]$ is $O_u(\delta+1/\log X)$, while that for all $p$ is $O_u(1)$. After allowing all positions, the exceptional count in both cases together is at most
+\[
+              C_{k,u}(\delta+1/\log X)X/(\log X)^k .
+\]
+We can and do choose $\delta$ so that $C_{k,u}\delta<c/8$.
+
+\medskip
+\noindent\textbf{Separated primes.}
+Now $p>qX^\delta$. Choose $P$ dyadic with $P\le p<2P$, let $i$ be the position of $p$, and let $Q_0$ be the product of the other primes of $d$ in that position. Write $Q=d/(p Q_0)$. Mixedness gives $Q>1$. Each prime $r\mid Q$ has a specified position $j_r\ne i$, so the congruences $n\equiv j_r\bmod r$ are equivalent to $n\equiv i+Q_0b\bmod Q$ for a unit $b$. Take $0<\alpha<\theta_0/2$ from Proposition~\ref{box}. Then for large $X$
+\[
+         X^{1-\theta_0}\le \tfrac12 X^{1-\alpha}
+            \le P Q_0 Q\le X^{1+\alpha}.
+\]
+Proposition~\ref{box} applies. For fixed $Q_0 Q$ the middle range permits at most $3+2\alpha\log_2 X$ choices of $P$. The sum of $1/(Q_0 Q)$ over all products and allocations is bounded by
+\[
+        \sum_{a=0}^{J_0}
+          \left(k\sum_{X^u<r\le2X,\ r\ {\rm prime}}1/r\right)^a
+         \ll_{k,u}1 .
+\]
+Consequently the number of exceptional $n$ for separated primes is at most
+\[
+          C_{k,u,\delta}(\alpha+1/\log X)X/(\log X)^k.
+\]
+The constant is uniform for $\alpha<\theta_0/2$. We can decrease $\alpha$ until $C_{k,u,\delta}\alpha<c/8$.
+
+Thus at least $(c/2)X/(\log X)^k$ integers remain for large $X$. Put $\eta=\alpha/2$. The interval $[n^{1-\eta},n^{1+\eta}]$ is contained in $[X^{1-\alpha},X^{1+\alpha}]$ for large $X$ and contains all $m_i$, since $g_i$ are fixed. Every proper divisor of $m_i$ is at most $2X^{1-u}$. This leaves exactly the stated list.
+\end{proof}
+
+\paragraph{Scope.}
+The argument keeps $k$ fixed as $X$ grows. The quantitative relation between a growing $k$ and $n$ in \cite[Theorem 1.4]{bnpz} is a different conclusion. The exponent obtained here decreases rapidly with the parameters. We make no claim of an optimal exponent.
+
+
+\section{A concrete fixed index}
+Consider $k=15$ and move just four primes, taking
+\[
+    a_3=1,\qquad a_7=3,\qquad a_{11}=9,\qquad a_{13}=11 .
+\]
+The residues of $15$ at these primes are $0,1,4,2$, respectively. Among $j=1,\ldots,15$ the unmoved primes cover the even positions and multiples of five. Prime $3$ covers $1,4,7,10,13$. Primes $7,11,13$ cover $3,9,11$, respectively. Thus the last paragraph of Lemma~\ref{cover} applies directly. Taking all prime moduli up to $30$ there gives
+\[
+ n\equiv 968\,889\,969\,016\,415 \pmod {2\,331\,418\,652\,362\,800}.
+\]
+In the original order $i=0,1,\ldots,14$ the list is
+\[
+      (g_i)=(5,2,3,4,13,210,11,8,9,2,5,12,7,2,3).
+\]
+For example the position $j=10$ gives $i=5$, with $g_5=2\cdot3\cdot5\cdot7$. The list has product $15!$. Every $g_i\ge2$ and $g_0>2$, so every $m_i<n/2$. Theorem~\ref{mixed} gives an $\eta>0$ for which
+\[
+       \#\left\{X\le n<2X:\ d\mid\binom n{15}
+       \ \Longrightarrow\ d\notin[n/2,n^{1+\eta}]
+                   \text{ for every } d>0\right\}
+             \gg \frac{X}{(\log X)^{15}}.
+\]
+
+\paragraph{A numerical example.}
+Robert Gerbicz found $n_0=178\,256\,013\,517\,113\,649\,496\,495$
+with $\binom{n_0}{15}$ a product of fifteen distinct primes \cite[p.~3]{bnpz}.
+The companion Lean proof certifies that its consecutive divisors bracketing $n_0$ are
+\[
+  \frac{n_0-1}{2}
+  \qquad\text{and}\qquad
+  \frac{n_0-11}{84}\cdot\frac{n_0-5}{30}.
+\]
+The first is the largest prime in the product. The second is the product of the two smallest.
+Every positive divisor $d$ therefore satisfies $2d<n_0$ or $2521d>n_0^2$.
+This calculation uses the fifteen primes in that particular example. It does not require
+$n_0$ to lie in the progression above.
+
+\paragraph{Finite checks.}
+The companion program \texttt{examples.py} checks the local congruence counts for $2\le k\le100$ and evaluates three sample progressions over the integers. It also checks the changes of scale and counts fibers over prime fields through order $31$. These tests are independent of the asymptotic estimates. They do not give a numerical threshold for $X$.
+
+\begin{thebibliography}{9}
+\bibitem{bnpz} H. M. Bui, S. Naprienko, K. Pratt and A. Zaharescu.
+\emph{Binomial coefficients with divisors avoiding an interval}.
+\href{https://arxiv.org/abs/2605.21221v3}{arXiv:2605.21221v3}, 2026.
+\bibitem{fi} J. Friedlander and H. Iwaniec.
+\emph{Opera de Cribro}. American Mathematical Society Colloquium Publications 57, 2010.
+\end{thebibliography}
+\end{document}
