@@ -35,7 +35,7 @@ Install [Lean through elan](https://lean-lang.org/install/). The toolchain and M
 lake exe cache get
 lake build
 lake env lean Audit.lean
-lake env leanchecker -v Gap
+lake env leanchecker --fresh -v Gap
 python3 examples.py
 ```
 
